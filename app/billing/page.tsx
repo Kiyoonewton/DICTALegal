@@ -1,21 +1,28 @@
-'use client';
+"use client";
 
-import { useState } from 'react';
-import Layout from '../components/Layout';
+import { useState } from "react";
+import Layout from "../../components/Layout";
 
 export default function BillingPage() {
-  const [selectedPlan, setSelectedPlan] = useState('SOLO');
+  const [selectedPlan, setSelectedPlan] = useState("SOLO");
 
   const plans = [
-    { name: 'FREE', minutes: '30 mins/month', price: '$0 inc GST' },
-    { name: 'SOLO', minutes: '300 mins/month', price: '$49 inc GST' },
-    { name: 'PROFESSIONAL', minutes: '1,000 mins/month', price: '$119 inc GST' },
+    { name: "FREE", minutes: "30 mins/month", price: "$0 inc GST" },
+    { name: "SOLO", minutes: "300 mins/month", price: "$49 inc GST" },
+    {
+      name: "PROFESSIONAL",
+      minutes: "1,000 mins/month",
+      price: "$119 inc GST",
+    },
   ];
 
   return (
     <Layout>
       <div className="max-w-4xl mx-auto">
-        <h2 className="text-3xl font-bold text-gray-800 mb-8">
+        <h2
+          className="text-3xl font-bold mb-8 font-[var(--font-manrope)]"
+          style={{ color: "#3D251E" }}
+        >
           Manage Subscription
         </h2>
 
@@ -25,22 +32,48 @@ export default function BillingPage() {
               key={plan.name}
               className={`bg-white rounded-xl shadow-md p-6 text-center cursor-pointer transition-all ${
                 selectedPlan === plan.name
-                  ? 'ring-4 ring-blue-500 transform scale-105'
-                  : 'hover:shadow-lg'
+                  ? "transform scale-105"
+                  : "hover:shadow-lg"
               }`}
+              style={{
+                border:
+                  selectedPlan === plan.name ? "4px solid #0B132B" : "none",
+              }}
               onClick={() => setSelectedPlan(plan.name)}
             >
-              <h3 className="text-xl font-bold text-gray-800 mb-2">
+              <h3
+                className="text-xl font-bold mb-2 font-[var(--font-manrope)]"
+                style={{ color: "#3D251E" }}
+              >
                 {plan.name}
               </h3>
-              <p className="text-gray-600 mb-2">{plan.minutes}</p>
-              <p className="text-2xl font-bold text-blue-900">{plan.price}</p>
+              <p
+                className="mb-2 font-[var(--font-source-sans)]"
+                style={{ color: "#3D251E" }}
+              >
+                {plan.minutes}
+              </p>
+              <p
+                className="text-2xl font-bold font-[var(--font-manrope)]"
+                style={{ color: "#0B132B" }}
+              >
+                {plan.price}
+              </p>
             </div>
           ))}
         </div>
 
         <div className="text-center">
-          <button className="bg-blue-600 text-white px-8 py-3 rounded-lg font-semibold hover:bg-blue-700 transition-colors">
+          <button
+            className="text-white px-8 py-3 rounded-lg font-semibold transition-colors font-[var(--font-source-sans)]"
+            style={{ backgroundColor: "#0B132B" }}
+            onMouseOver={(e) =>
+              (e.currentTarget.style.backgroundColor = "#1a2447")
+            }
+            onMouseOut={(e) =>
+              (e.currentTarget.style.backgroundColor = "#0B132B")
+            }
+          >
             Upgrade Now
           </button>
         </div>

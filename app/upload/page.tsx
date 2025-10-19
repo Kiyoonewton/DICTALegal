@@ -1,8 +1,8 @@
-'use client';
+"use client";
 
-import { useState } from 'react';
-import Layout from '../components/Layout';
-import { useRouter } from 'next/navigation';
+import { useState } from "react";
+import Layout from "../../components/Layout";
+import { useRouter } from "next/navigation";
 
 export default function UploadPage() {
   const router = useRouter();
@@ -36,15 +36,23 @@ export default function UploadPage() {
 
   const handleExport = () => {
     if (selectedFile) {
-      router.push('/transcribing');
+      router.push("/transcribing");
     }
   };
 
   return (
     <Layout>
       <div className="max-w-2xl mx-auto">
-        <h2 className="text-3xl font-bold text-gray-800 mb-4">Upload Audio</h2>
-        <p className="text-gray-600 mb-8">
+        <h2
+          className="text-3xl font-bold mb-4 font-[var(--font-manrope)]"
+          style={{ color: "#3D251E" }}
+        >
+          Upload Audio
+        </h2>
+        <p
+          className="mb-8 font-[var(--font-source-sans)]"
+          style={{ color: "#3D251E" }}
+        >
           Upload any dictation recorded on any device.
         </p>
 
@@ -53,10 +61,11 @@ export default function UploadPage() {
           onDragLeave={handleDragLeave}
           onDrop={handleDrop}
           className={`bg-white rounded-xl shadow-md p-12 border-2 border-dashed transition-colors ${
-            isDragging
-              ? 'border-blue-500 bg-blue-50'
-              : 'border-gray-300 hover:border-blue-400'
+            isDragging ? "bg-opacity-50" : "hover:border-opacity-60"
           }`}
+          style={{
+            borderColor: isDragging ? "#0B132B" : "#0B132B33",
+          }}
         >
           <input
             type="file"
@@ -70,10 +79,11 @@ export default function UploadPage() {
             className="flex flex-col items-center justify-center cursor-pointer"
           >
             <svg
-              className="w-16 h-16 text-gray-400 mb-4"
+              className="w-16 h-16 mb-4"
               fill="none"
               stroke="currentColor"
               viewBox="0 0 24 24"
+              style={{ color: "#3D251E" }}
             >
               <path
                 strokeLinecap="round"
@@ -82,10 +92,18 @@ export default function UploadPage() {
                 d="M7 16a4 4 0 01-.88-7.903A5 5 0 1115.9 6L16 6a5 5 0 011 9.9M15 13l-3-3m0 0l-3 3m3-3v12"
               />
             </svg>
-            <p className="text-lg text-gray-600 mb-2">
-              {selectedFile ? selectedFile.name : 'Select audio file or drop here'}
+            <p
+              className="text-lg mb-2 font-[var(--font-source-sans)]"
+              style={{ color: "#3D251E" }}
+            >
+              {selectedFile
+                ? selectedFile.name
+                : "Select audio file or drop here"}
             </p>
-            <p className="text-sm text-gray-400">
+            <p
+              className="text-sm font-[var(--font-source-sans)]"
+              style={{ color: "#3D251E", opacity: 0.6 }}
+            >
               Supported formats: MP3, WAV
             </p>
           </label>
@@ -95,7 +113,14 @@ export default function UploadPage() {
           <div className="mt-8 text-center">
             <button
               onClick={handleExport}
-              className="bg-blue-600 text-white px-8 py-3 rounded-lg font-semibold hover:bg-blue-700 transition-colors"
+              className="text-white px-8 py-3 rounded-lg font-semibold transition-colors font-[var(--font-source-sans)]"
+              style={{ backgroundColor: "#0B132B" }}
+              onMouseOver={(e) =>
+                (e.currentTarget.style.backgroundColor = "#1a2447")
+              }
+              onMouseOut={(e) =>
+                (e.currentTarget.style.backgroundColor = "#0B132B")
+              }
             >
               Export to Word
             </button>

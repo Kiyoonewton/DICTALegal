@@ -1,37 +1,41 @@
-# DICTALegal - Next.js Application
+# DICTALegal - Professional Legal Transcription Platform
 
-A modern legal dictation and transcription web application built with Next.js, TypeScript, and Tailwind CSS.
+A modern, professional web application for legal transcription services with recording, uploading, and document export capabilities.
 
-## Features
+## Branding Guidelines
 
-- **User Authentication**: Login page with email/password authentication
-- **Dashboard**: Overview of recent transcriptions and quick actions
-- **Audio Recording**: In-browser audio recording with play/pause/stop controls
-- **File Upload**: Drag-and-drop audio file upload with format validation
-- **Transcription Progress**: Real-time transcription progress indicator
-- **Transcript Management**: View, export, and delete transcripts
-- **Subscription Plans**: Three-tier pricing (Free, Solo, Professional)
-- **Account Settings**: Manage profile and view usage statistics
+### Fonts
 
-## Tech Stack
+- **Headings**: Manrope
+- **Body**: Source Sans 3
 
-- **Framework**: Next.js 15.5 (App Router)
-- **Language**: TypeScript
-- **Styling**: Tailwind CSS
-- **UI Components**: Custom React components
-- **State Management**: React Hooks
+### Color Palette
+
+- **Navy**: `#0B132B` - Primary brand color, used for main UI elements
+- **Red**: `#8B0000` - Accent color for delete actions and warnings
+- **Brown**: `#3D251E` - Text color
+- **White**: `#FAFAFA` - Background color
+
+### Design Aesthetic
+
+The platform features a professional yet modern, elevated and simplistic aesthetic suitable for legal professionals.
+
+### UI Guidelines
+
+- Minimal, modern, professional aesthetic
+- Fixed sidebar navigation on dashboard
+- Header with logo and brand name
+- Footer with terms and privacy policy notice
 
 ## Project Structure
 
 ```
-dictalegal/
+dictalegal-app/
 ├── app/
 │   ├── components/
-│   │   └── Layout.tsx          # Sidebar navigation and layout wrapper
-│   ├── login/
-│   │   └── page.tsx            # Login page
+│   │   └── Layout.tsx          # Main layout with sidebar navigation
 │   ├── dashboard/
-│   │   └── page.tsx            # Main dashboard
+│   │   └── page.tsx            # Dashboard with action cards
 │   ├── record/
 │   │   └── page.tsx            # Audio recording interface
 │   ├── upload/
@@ -41,124 +45,74 @@ dictalegal/
 │   ├── download/
 │   │   └── page.tsx            # Download transcript page
 │   ├── transcripts/
-│   │   └── page.tsx            # All transcripts list
+│   │   └── page.tsx            # List of all transcripts
 │   ├── billing/
 │   │   └── page.tsx            # Subscription management
 │   ├── settings/
-│   │   └── page.tsx            # Account settings
-│   └── page.tsx                # Root page (redirects to login)
-├── public/                     # Static assets
-├── package.json
-├── tsconfig.json
-└── tailwind.config.ts
+│   │   └── page.tsx            # User account settings
+│   ├── login/
+│   │   └── page.tsx            # Login page
+│   ├── layout.tsx              # Root layout with fonts
+│   ├── page.tsx                # Root page (redirects to login)
+│   └── globals.css             # Global styles with Tailwind v4 config
+└── package.json                # Dependencies
 ```
+
+## Features
+
+1. **Recording**: Browser-based audio recording with play, pause, and stop controls
+2. **Upload**: Drag-and-drop or file selection for audio uploads (MP3, WAV)
+3. **Transcription**: Progress tracking with visual feedback
+4. **Export**: Word document (.docx) export functionality
+5. **Subscription Management**: Three-tier pricing (FREE, SOLO, PROFESSIONAL)
+6. **Account Settings**: User profile and usage tracking
 
 ## Getting Started
 
-### Prerequisites
-
-- Node.js 18+ 
-- npm or yarn
-
 ### Installation
 
-1. Navigate to the project directory:
 ```bash
-cd dictalegal
+yarn
 ```
 
-2. Install dependencies:
-```bash
-npm install
-```
-
-3. Run the development server:
-```bash
-npm run dev
-```
-
-4. Open your browser and visit:
-```
-http://localhost:3000
-```
-
-### Building for Production
+### Development
 
 ```bash
-npm run build
-npm start
+yarn dev
 ```
 
-## Available Scripts
+Open [http://localhost:3000](http://localhost:3000) to view the application.
 
-- `npm run dev` - Start development server
-- `npm run build` - Build for production
-- `npm start` - Start production server
-- `npm run lint` - Run ESLint
+### Build
 
-## Pages Overview
+```bash
+yarn build
+yarn start
+```
 
-### Authentication
-- **/login** - User login page
+## Navigation Flow
 
-### Main Application
-- **/dashboard** - Home page with quick actions and recent transcripts
-- **/record** - Record audio directly in the browser
-- **/upload** - Upload audio files (MP3, WAV)
-- **/transcribing** - View transcription progress
-- **/download** - Download completed transcripts
-- **/transcripts** - View all transcripts
-- **/billing** - Manage subscription plans
-- **/settings** - Account settings and usage statistics
+1. **Login** → Dashboard
+2. **Dashboard** → Record/Upload options
+3. **Record/Upload** → Transcribing → Download
+4. **Transcripts** → View all previous transcriptions
+5. **Billing** → Manage subscription plans
+6. **Settings** → Update account information
 
-## Features in Detail
+## Technical Stack
 
-### Audio Recording
-- Play, pause, and stop controls
-- Real-time recording timer
-- Automatic navigation to download page on stop
+- **Framework**: Next.js 15 (App Router)
+- **Language**: TypeScript
+- **Styling**: Tailwind CSS v4 (CSS-based configuration)
+- **Fonts**: Google Fonts (Manrope, Source Sans 3)
 
-### File Upload
-- Drag-and-drop interface
-- File type validation (MP3, WAV)
-- Visual feedback during drag operations
+## Tailwind CSS v4
 
-### Transcription
-- Animated progress bar
-- Simulated progress (can be replaced with real API)
-- Prevents closing during transcription
+This project uses Tailwind CSS v4, which introduces CSS-based configuration instead of JavaScript config files. All customizations are defined in `app/globals.css` using the `@theme` directive.
 
-### Subscription Management
-- Three pricing tiers
-- Visual plan selection
-- Usage tracking and display
+## Notes
 
-## Customization
-
-### Styling
-The application uses Tailwind CSS for styling. You can customize the theme in `tailwind.config.ts`.
-
-### Colors
-Main color scheme:
-- Primary: Blue (blue-600, blue-700, blue-900)
-- Secondary: Gray (gray-50, gray-100, etc.)
-- Accent: Red (for delete actions)
-
-## Future Enhancements
-
-- [ ] Integrate real audio recording API
-- [ ] Connect to transcription service
-- [ ] Add user authentication backend
-- [ ] Implement file storage (AWS S3, etc.)
-- [ ] Add payment processing (Stripe, etc.)
-- [ ] Export to multiple formats (PDF, TXT)
-- [ ] Add real-time collaboration features
-- [ ] Implement advanced search and filters
-
-## License
-
-This project is provided as-is for demonstration purposes.
-
-## Support
-
-For issues or questions, please contact the development team.
+- Files are stored temporarily and auto-deleted after 7 days
+- Supported audio formats: MP3, WAV
+- Professional styling with brand consistency throughout
+- Responsive design for modern browsers

@@ -1,26 +1,26 @@
-'use client';
+"use client";
 
-import Layout from '../components/Layout';
+import Layout from "../../components/Layout";
 
 export default function TranscriptsPage() {
   const transcripts = [
     {
       id: 1,
-      name: 'Hearing_2025-10-01.mp3',
-      status: 'Completed',
-      duration: '12 mins',
+      name: "Hearing_2025-10-01.mp3",
+      status: "Completed",
+      duration: "12 mins",
     },
     {
       id: 2,
-      name: 'Interview_2025-09-28.wav',
-      status: 'In progress',
-      duration: '4 mins',
+      name: "Interview_2025-09-28.wav",
+      status: "In progress",
+      duration: "4 mins",
     },
     {
       id: 3,
-      name: 'BriefNotes_2025-09-20.mp3',
-      status: 'Completed',
-      duration: '6 mins',
+      name: "BriefNotes_2025-09-20.mp3",
+      status: "Completed",
+      duration: "6 mins",
     },
   ];
 
@@ -33,7 +33,10 @@ export default function TranscriptsPage() {
 
         <div className="bg-white rounded-xl shadow-md divide-y">
           {transcripts.map((transcript) => (
-            <div key={transcript.id} className="p-4 flex justify-between items-center">
+            <div
+              key={transcript.id}
+              className="p-4 flex justify-between items-center"
+            >
               <div className="text-gray-700">
                 {transcript.name} • {transcript.status} • {transcript.duration}
               </div>
